@@ -16,7 +16,7 @@ describe('library', () => {
     const { page, errors } = await openApp(t, srv.url);
     assert.deepEqual((await bookTitles(page)).sort(), [
       'Il diario in cantina', 'Il gatto e la scatola', 'Il ladro di mezzanotte', 'Il mare d’inverno', 'Il quadro che manca',
-      'Il segnale sotto il ghiaccio', 'La bottega delle chiavi', 'La chiesa sulla collina', 'La stanza numero sette', 'Natale al porto',
+      'Il segnale sotto il ghiaccio', 'La spada di legno', 'La bottega delle chiavi', 'La chiesa sulla collina', 'La stanza numero sette', 'Natale al porto',
       'Quello che ricorda Tonino', 'Un caffè a Bologna', 'Una casa a Montemare', 'Una lettera nel muro', 'Una notte di tempesta',
       // Ritorno a Hogwarts
       'La Foresta Proibita', 'Il corridoio del terzo piano', 'La lettera col sigillo rosso', 'La lettera col sigillo rosso · B1', 'Lo Specchio delle Brame', 'Sotto la botola',
@@ -40,8 +40,8 @@ describe('library', () => {
     });
     await page.reload(); await page.waitForSelector('#view-library .book');
     const titles = await bookTitles(page);
-    assert.equal(titles.length, 21);
-    assert.equal(new Set(titles).size, 21, 'no duplicates');
+    assert.equal(titles.length, 22);
+    assert.equal(new Set(titles).size, 22, 'no duplicates');
 
     page.once('dialog', (d) => d.accept());
     await page.click('#view-library .book:has-text("La stanza numero sette") [data-more]');

@@ -2,7 +2,7 @@
 // Names that are also everyday words are left out on purpose: Rosa, Bianca, Chiara, Felice,
 // Serena, Stella, Franco, Bruno, Massimo, Guido, Rossi, Conti, Russo, Mancini, Fabbri …
 // Bump NAMES_VERSION after adding names, so existing installs pick up the new ones.
-export const NAMES_VERSION = 3;
+export const NAMES_VERSION = 4;
 
 const FIRST = `Achille Adele Adriana Agnese Alberto Aldo Alessandra Alessandro Alessia Alessio Alfonso Alfredo
   Alice Amedeo Andrea Angela Anna Annalisa Annamaria Antonella Antonio Arianna Arturo Augusto Bartolomeo
@@ -29,7 +29,9 @@ const SURNAMES = `Basile Bellini Bernardi Caputo Caruso Cattaneo Coppola Costant
 
 // Characters and places in the bundled stories (samples/).
 const STORIES = `Moser Varga Okafor Ulisse Galileo Bologna Torino Milano Napoli Sicilia Giove Dolomiti Vallerosa
-  Kate Morley Montemare Bristol Genova Liguria Inghilterra Italia Weber`;
+  Kate Morley Montemare Bristol Genova Liguria Inghilterra Italia Weber
+  Tessa Corwyn Northshire Roccavento Willem Defias Pip Goldshire Elwynn Dughan Remy Hogger Fargodeep Maclure
+  Borin Fizzle Westfall`;
 
 // "Ritorno a Hogwarts" (samples/hogwarts/): characters, places and spell words. Silente and Gazza are also
 // ordinary words (silent, magpie), so they stay out.

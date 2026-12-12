@@ -1,5 +1,5 @@
 // Offline support: app shell is cached; translation requests always go to the network.
-const VERSION = 'langreader-v61';
+const VERSION = 'langreader-v62';
 // The Piper voices, their runtime and the word-frequency list never change in place (a new version gets
 // a new file name), so they're cache-first in a cache of their own that survives app updates.
 const ASSETS = 'langreader-assets-v1';
@@ -12,12 +12,13 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSETS).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// Network-first for same-origin files (so updates show up), falling back to the cache offline.
+// Network-first for same-origin files (so updates show up), falling back to the cache offline. `no-cache`
+// makes the browser check with the server every time, instead of handing back its own stale HTTP-cached copy.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
@@ -29,7 +30,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request, { cache: 'no-cache' }).then((res) => {
       const copy = res.clone();
       caches.open(VERSION).then((c) => c.put(e.request, copy));
       return res;
